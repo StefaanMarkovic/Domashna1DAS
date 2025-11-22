@@ -18,7 +18,7 @@ async def fetch_json(session, url):
         return None
 
 
-# ------------------------ BINANCE -----------------------------
+
 async def fetch_binance(session):
     data = await fetch_json(session, BINANCE_URL)
     if not data:
@@ -33,7 +33,7 @@ async def fetch_binance(session):
     return assets
 
 
-# ------------------------ KRAKEN ------------------------------
+
 async def fetch_kraken(session):
     data = await fetch_json(session, KRAKEN_URL)
     if not data or "result" not in data:
@@ -48,7 +48,7 @@ async def fetch_kraken(session):
     return assets
 
 
-# ------------------------ COINBASE ----------------------------
+
 async def fetch_coinbase(session):
     data = await fetch_json(session, COINBASE_URL)
     if not data:
@@ -63,7 +63,6 @@ async def fetch_coinbase(session):
     return assets
 
 
-# ------------------------ COINGECKO (TOP 1000) -----------------
 async def fetch_coingecko_top1000(session):
     assets = set()
 
@@ -95,8 +94,6 @@ async def fetch_coingecko_top1000(session):
             break
 
     return assets
-
-
 
 async def fetch_all_symbols():
     async with aiohttp.ClientSession() as session:

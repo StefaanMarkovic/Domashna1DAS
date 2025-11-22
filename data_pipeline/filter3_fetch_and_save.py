@@ -98,18 +98,18 @@ async def fetch_coingecko(session, symbol_lower):
 # -------------------- FETCH → SAVE ---------------------
 async def fetch_one_symbol(session, symbol, folder="./csv_data"):
 
-    # 1) Binance (best)
+    #  Binance
     df = await fetch_binance(session, symbol)
 
-    # 2) Coinbase
+    # Coinbase
     if df is None:
         df = await fetch_coinbase(session, symbol)
 
-    # 3) Kraken
+    # Kraken
     if df is None:
         df = await fetch_kraken(session, symbol)
 
-    # 4) CoinGecko Fallback (symbol must be lowercase)
+    # CoinGecko Fallback
     if df is None:
         df = await fetch_coingecko(session, symbol.lower())
 
@@ -164,7 +164,7 @@ def create_final_summary(filtered_folder="./csv_data", output_folder="./final_da
         except:
             pass
 
-    # 🔥 SORT BY VOLUME — DESCENDING (biggest first)
+
     final = pd.DataFrame(rows).sort_values("Volume", ascending=False)
 
     out = os.path.join(output_folder, "final.csv")
